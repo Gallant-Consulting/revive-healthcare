@@ -2,6 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "revive-healthcare-five\\.vercel\\.app" }],
+      "destination": "https://www.rhcproviders.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "revive-healthcare-five\\.vercel\\.app" }],
       "destination": "https://www.rhcproviders.com/:path*",
