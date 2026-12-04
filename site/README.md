@@ -187,8 +187,8 @@ The hero switches to two columns at 960px (the canvas switched at about 750px), 
 
 The design hides this section (GAL-304) and the build prompt asked for it behind a `SHOW_PHYSICIAN` flag, but it was never built. It's now built and always shown, between "Care that feels made for you." and "Save your place."
 
-- **Home page** (`src/components/Physician.astro`): the headshot, "Meet your physician", the doctor's name, "MD, MBA", a short bio (about 60 words, condensed from the full bio) and a "Read her full bio" link.
-- **Full bio** (`src/pages/dr-sundaramoorthy.astro`, at `/dr-sundaramoorthy`): the same heading and photo, the full bio and a "Join the waitlist" button. The bio is the supplied text, minus its closing paragraph, which was written for Theoria Medical's site.
+- **Home page** (`src/components/Physician.astro`): the headshot, "Meet your physician", the doctor's name, "MD, MBA", a short bio (supplied separately from the full one) and a "Read her full bio" link.
+- **Full bio** (`src/pages/dr-sundaramoorthy.astro`, at `/dr-sundaramoorthy`): the same heading and photo, the full bio and a "Join the waitlist" button. The bio is the supplied text, edited to read as Revive's page rather than Theoria Medical's: her Theoria role sits in the career paragraph, and the closing paragraph about Theoria is left out.
 - **Headshot** (`src/assets/dr-sundaramoorthy.jpg`): cropped to 4:5 from a 1024px square original. Astro serves it as AVIF or WebP in four sizes. GAL-310 asked for a headshot at least 2000px wide; with a larger original, replace this file with a new 4:5 crop and rebuild.
 - **No quote:** the design has an italic quote from the doctor. None was supplied, so it's left out.
 
