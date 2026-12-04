@@ -1,0 +1,25 @@
+---
+// Dr. Sundaramoorthy's headshot, cropped to 4:5 from the 1024px square original.
+// Astro resizes it at build time and serves AVIF or WebP, with the JPEG as fallback.
+import { Picture } from 'astro:assets';
+import portrait from '../assets/dr-sundaramoorthy.jpg';
+
+interface Props {
+  /** The `sizes` attribute: how wide the image shows at each screen width. */
+  sizes: string;
+  /** Load right away (above the fold) instead of lazily. */
+  priority?: boolean;
+}
+
+const { sizes, priority = false } = Astro.props;
+---
+
+<Picture
+  src={portrait}
+  alt="Portrait of Dr. Abi Sundaramoorthy"
+  formats={['avif', 'webp']}
+  widths={[360, 540, 720, portrait.width]}
+  sizes={sizes}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+/>

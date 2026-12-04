@@ -93,6 +93,15 @@ a:hover {
   padding-inline: var(--gutter);
 }
 
+/* Small uppercase label above a heading ("Meet your physician"). */
+.eyebrow {
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+}
+
 .skip-link {
   position: absolute;
   left: var(--gutter);

@@ -45,7 +45,7 @@ Any static host works. Use these settings:
 - **Node version:** 22 (from `.nvmrc`)
 - **Environment variables:** as above
 
-Pages are built as `/privacy/index.html` and `/terms/index.html`, so `/privacy` and `/terms` work on every common host (Netlify, Cloudflare Pages, Vercel, S3 + CloudFront, GitHub Pages).
+Pages are built as `/privacy/index.html`, `/terms/index.html` and `/dr-sundaramoorthy/index.html`, so `/privacy`, `/terms` and `/dr-sundaramoorthy` work on every common host (Netlify, Cloudflare Pages, Vercel, S3 + CloudFront, GitHub Pages).
 
 For a staging URL, put it behind the host's password protection or send an `X-Robots-Tag: noindex` header, so it doesn't get indexed.
 
@@ -127,11 +127,13 @@ src/
   styles/tokens.css           design tokens (colors, radii, layout)
   styles/global.css           base styles, buttons, form fields
   layouts/BaseLayout.astro    <head>, meta and Open Graph tags, fonts, analytics, header/footer
-  components/                 Header, Hero, Benefits, Join (selector + form), Field, Footer, LegalPage
+  components/                 Header, Hero, Benefits, Physician, Join (selector + form), Field, Footer,
+                              LegalPage, PhysicianPortrait
+  assets/dr-sundaramoorthy.jpg  the doctor's headshot (resized and converted at build time)
   scripts/waitlist-form.ts    form behavior (validation, states, payload)
   lib/submit-waitlist.ts      the one module that talks to the backend
   lib/unsubscribe.ts          posts unsubscribe requests (see Unsubscribing)
-  pages/                      index, privacy, terms
+  pages/                      index, dr-sundaramoorthy (full bio), privacy, terms, unsubscribe
 public/                       favicon.svg (placeholder), og.png (link preview image)
 og-image/og-image.html        source for public/og.png, with the command to re-render it
 ```
@@ -181,6 +183,15 @@ The hero switches to two columns at 960px (the canvas switched at about 750px), 
 4. **The "Revive Healthcare" wordmark** links to the home page and is padded to 44px tall. The text sits where it does in the design.
 5. **The employee-count select** is the same height as the inputs. In the files it's 2px shorter, a side effect of how the mockup sized its boxes.
 
+### Meet your physician
+
+The design hides this section (GAL-304) and the build prompt asked for it behind a `SHOW_PHYSICIAN` flag, but it was never built. It's now built and always shown, between "Care that feels made for you." and "Save your place."
+
+- **Home page** (`src/components/Physician.astro`): the headshot, "Meet your physician", the doctor's name, "MD, MBA", a short bio (about 60 words, condensed from the full bio) and a "Read her full bio" link.
+- **Full bio** (`src/pages/dr-sundaramoorthy.astro`, at `/dr-sundaramoorthy`): the same heading and photo, the full bio and a "Join the waitlist" button. The bio is the supplied text, minus its closing paragraph, which was written for Theoria Medical's site.
+- **Headshot** (`src/assets/dr-sundaramoorthy.jpg`): cropped to 4:5 from a 1024px square original. Astro serves it as AVIF or WebP in four sizes. GAL-310 asked for a headshot at least 2000px wide; with a larger original, replace this file with a new 4:5 crop and rebuild.
+- **No quote:** the design has an italic quote from the doctor. None was supplied, so it's left out.
+
 ### Open questions
 
 - **Number of employees** has no "Choose a range" placeholder, matching the files, so "1–10" is always preselected. That means the field can never be missing, and employers who skip it are recorded as 1–10. Adding a placeholder would make the requirement meaningful.
@@ -191,6 +202,7 @@ The hero switches to two columns at 960px (the canvas switched at about 750px), 
 - [ ] **Form backend:** choose it and set `PUBLIC_FORM_ENDPOINT` (GAL-311).
 - [x] **Privacy Statement and Terms of Service:** final text in `src/pages/privacy.astro` and `src/pages/terms.astro` (effective November 10, 2026). Update the `effectiveDate` on each page whenever the text changes.
 - [x] **Link preview image:** `public/og.png` (1200×630), rendered from `og-image/og-image.html`.
+- [ ] **Physician bio:** the doctor approves the short bio on the home page and the full bio page (GAL-304).
 - [ ] **Favicon:** replace the `public/favicon.svg` placeholder (GAL-305).
 - [ ] **Form states:** apply the GAL-303 designs. Update `--error` and `--error-tint` in `tokens.css`, and the copy in `src/scripts/waitlist-form.ts`.
 - [ ] **Analytics (optional):** pick a cookieless provider and set `PUBLIC_ANALYTICS_SRC`.
